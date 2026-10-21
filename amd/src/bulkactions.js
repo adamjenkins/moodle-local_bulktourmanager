@@ -6,6 +6,7 @@
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import Config from 'core/config';
 import {prefetchStrings} from 'core/prefetch';
 import {getString} from 'core/str';
 import {confirm as confirmModal} from 'core/notification';
@@ -88,7 +89,7 @@ const submitBulkForm = (action, ids, extraFields = {}) => {
         form.appendChild(input);
     };
 
-    addHidden('sesskey', M.cfg.sesskey);
+    addHidden('sesskey', Config.sesskey);
     ids.forEach(id => addHidden('ids[]', id));
     Object.entries(extraFields).forEach(([name, value]) => addHidden(name, value));
 
@@ -104,7 +105,7 @@ const submitBulkForm = (action, ids, extraFields = {}) => {
 const addBulkImportLink = actionsList => {
     const li = document.createElement('li');
     const link = document.createElement('a');
-    link.href = M.cfg.wwwroot + '/local/bulktourmanager/import.php';
+    link.href = Config.wwwroot + '/local/bulktourmanager/import.php';
     link.className = 'text-body';
 
     getString('bulkimport', 'local_bulktourmanager').then(label => {
@@ -260,11 +261,11 @@ export const init = () => {
 
             const action = button.dataset.bulktourmanagerAction;
             if (action === 'export') {
-                submitBulkForm(M.cfg.wwwroot + '/local/bulktourmanager/export.php', ids);
+                submitBulkForm(Config.wwwroot + '/local/bulktourmanager/export.php', ids);
             } else if (action === 'enable') {
-                submitBulkForm(M.cfg.wwwroot + '/local/bulktourmanager/toggle.php', ids, {enabled: '1'});
+                submitBulkForm(Config.wwwroot + '/local/bulktourmanager/toggle.php', ids, {enabled: '1'});
             } else if (action === 'disable') {
-                submitBulkForm(M.cfg.wwwroot + '/local/bulktourmanager/toggle.php', ids, {enabled: '0'});
+                submitBulkForm(Config.wwwroot + '/local/bulktourmanager/toggle.php', ids, {enabled: '0'});
             } else if (action === 'editfilters') {
                 openEditFiltersModal(ids);
             } else if (action === 'delete') {
@@ -273,7 +274,7 @@ export const init = () => {
                     getString('confirmbulkdeletequestion', 'local_bulktourmanager', ids.length),
                     getString('yes', 'core'),
                     getString('no', 'core'),
-                    () => submitBulkForm(M.cfg.wwwroot + '/local/bulktourmanager/delete.php', ids)
+                    () => submitBulkForm(Config.wwwroot + '/local/bulktourmanager/delete.php', ids)
                 );
             }
         });
