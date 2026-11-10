@@ -1,9 +1,9 @@
 # Changes
 
-## v0.1.2
+## v0.1.3
 
-- Maturity raised from Alpha to Beta.
-- Continuous integration now tests against the released Moodle 5.3
-  (MOODLE_503_STABLE) instead of Moodle's development branch.
-- composer.json: the moodle/moodle requirement now uses a caret constraint, so
-  later Moodle 5.x releases are no longer excluded.
+- The plugin now has its own icon on the Plugins overview page.
+- The bulk actions script reads the site address and session key through
+  Moodle's standard JavaScript configuration module. The bulk actions work
+  exactly as before.
+- The plugin's listing in the camp registry now includes screenshots.

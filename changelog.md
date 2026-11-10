@@ -3,6 +3,20 @@
 All notable changes to this plugin are documented in this file, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.3] - 2026-11-10
+
+### Added
+
+- Plugin icon (`pix/icon.svg`) for the admin plugins page.
+- Camp listing screenshots (`.camp/screenshots/01-06`) with captions in
+  `.camp/listing.yml`.
+
+### Changed
+
+- `amd/src/bulkactions.js` reads `wwwroot` and `sesskey` from `core/config`
+  instead of the legacy `M.cfg` global; `amd/build` rebuilt. Behaviour is
+  unchanged.
+
 ## [0.1.2] - 2026-10-04
 
 ### Changed
