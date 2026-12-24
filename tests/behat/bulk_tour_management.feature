@@ -41,3 +41,12 @@ Feature: Bulk manage user tours
     Then I should see "Imported"
     And I should see "Imported tour A"
     And I should see "Imported tour B"
+
+  @_file_upload
+  Scenario: A zip with too many files is refused before it is unpacked
+    When I click on "Bulk import (zip)" "link"
+    And I upload "local/bulktourmanager/tests/fixtures/too_many_files.zip" file to "Zip file of tour exports" filemanager
+    And I click on "Save changes" "button"
+    Then I should see "Nothing was imported: the zip holds 501 files and folders"
+    And I navigate to "Appearance > User tours" in site administration
+    And I should not see "Imported tour A"

@@ -28,7 +28,8 @@ class toggler {
      * Sets the enabled state for each of the given tour ids.
      *
      * Ids that no longer exist (e.g. deleted concurrently) are silently
-     * skipped rather than aborting the whole batch.
+     * skipped rather than aborting the whole batch, and so are tours already
+     * in the requested state.
      *
      * @param int[] $ids
      * @param bool $enabled
@@ -41,6 +42,9 @@ class toggler {
             try {
                 $tour = \tool_usertours\tour::instance($id);
             } catch (\Throwable $e) {
+                continue;
+            }
+            if ($tour->is_enabled() === $enabled) {
                 continue;
             }
             $tour->set_enabled($enabled);

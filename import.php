@@ -47,6 +47,11 @@ if ($form->is_cancelled()) {
     $zippath = $tempdir . '/tourzip.zip';
     $form->save_file('tourzip', $zippath, true);
 
+    $limitproblem = \local_bulktourmanager\importer::check_zip_limits($zippath);
+    if ($limitproblem !== null) {
+        redirect($PAGE->url, $limitproblem, null, \core\notification::ERROR);
+    }
+
     $extractdir = $tempdir . '/extracted';
     check_dir_exists($extractdir);
 

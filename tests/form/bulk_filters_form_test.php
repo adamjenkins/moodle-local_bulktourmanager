@@ -94,6 +94,30 @@ final class bulk_filters_form_test extends advanced_testcase {
         $this->assertEquals([], $tour2->get_filter_values('category'));
     }
 
+    public function test_missing_tours_are_not_counted_as_updated(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $tour = $this->create_tour('Still existing tour');
+
+        $formidentifier = 'local_bulktourmanager_form_bulk_filters_form';
+        $formdata = http_build_query([
+            'ids' => $tour->get_id() . ',999999',
+            'sesskey' => sesskey(),
+            "_qf__{$formidentifier}" => 1,
+            'changefilter_role' => 1,
+            'filter_role' => ['student'],
+        ], '', '&');
+
+        // See the first test: the sesskey is read from the real $_POST.
+        $_POST['sesskey'] = sesskey();
+        $result = \core_form\external\dynamic_form::execute(bulk_filters_form::class, $formdata);
+
+        $this->assertTrue($result['submitted']);
+        $this->assertEquals(1, json_decode($result['data'])->updated);
+        $this->assertEquals(['student'], \tool_usertours\tour::instance($tour->get_id())->get_filter_values('role'));
+    }
+
     public function test_no_filters_checked_changes_nothing(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
@@ -115,7 +139,7 @@ final class bulk_filters_form_test extends advanced_testcase {
 
         $this->assertTrue($result['submitted']);
         $data = json_decode($result['data']);
-        $this->assertEquals(1, $data->updated);
+        $this->assertEquals(0, $data->updated);
         $this->assertEquals([], $data->changedfilters);
 
         $tour = \tool_usertours\tour::instance($tour->get_id());

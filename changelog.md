@@ -3,6 +3,24 @@
 All notable changes to this plugin are documented in this file, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.4] - 2026-12-24
+
+### Added
+
+- `importer::check_zip_limits()`: `import.php` refuses a zip of more than 500
+  entries or 20 MB unpacked before extracting it.
+
+### Changed
+
+- `amd/src/bulkactions.js` carries the standard Moodle licence banner.
+
+### Fixed
+
+- `toggler::set_enabled_for_ids()` skips tours already in the requested state,
+  so they are neither saved again nor counted.
+- The bulk filters form returns the number of tours saved, not the number of ids
+  submitted.
+
 ## [0.1.3] - 2026-11-10
 
 ### Added

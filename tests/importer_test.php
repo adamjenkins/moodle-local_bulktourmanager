@@ -137,6 +137,33 @@ final class importer_test extends advanced_testcase {
         $this->assertSame('steps[0].targettype', importer::validate_tour_json(json_encode($badstep)));
     }
 
+    public function test_check_zip_limits(): void {
+        $dir = make_request_directory();
+        $packer = get_file_packer('application/zip');
+
+        $packer->archive_to_pathname(['one.json' => [$this->tour_json('One')]], $dir . '/small.zip');
+        $this->assertNull(importer::check_zip_limits($dir . '/small.zip'));
+
+        $files = [];
+        for ($i = 0; $i <= importer::MAX_ENTRIES; $i++) {
+            $files["tour{$i}.json"] = ['{}'];
+        }
+        $packer->archive_to_pathname($files, $dir . '/many.zip');
+        $this->assertStringContainsString('501 files and folders', importer::check_zip_limits($dir . '/many.zip'));
+
+        // Compresses to a few kilobytes, but unpacks to one byte over the limit.
+        $packer->archive_to_pathname(
+            ['big.json' => [str_repeat(' ', importer::MAX_UNPACKED_BYTES + 1)]],
+            $dir . '/big.zip'
+        );
+        $this->assertStringContainsString('Nothing was imported', importer::check_zip_limits($dir . '/big.zip'));
+
+        // Not a zip at all: left to the import itself, which finds nothing in it.
+        file_put_contents($dir . '/broken.zip', 'not a zip');
+        $this->assertNull(importer::check_zip_limits($dir . '/broken.zip'));
+        $this->assertDebuggingCalled();
+    }
+
     public function test_empty_directory_imports_nothing(): void {
         $this->resetAfterTest();
 

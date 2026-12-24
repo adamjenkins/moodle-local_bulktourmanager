@@ -39,6 +39,7 @@ $string['bulkimportfailures'] = 'Some files in the zip could not be imported: {$
 $string['bulkimportinvalidfile'] = 'not a valid tour export file ({$a})';
 $string['bulkimportnone'] = 'No tours were imported. The zip did not contain any valid tour export JSON files.';
 $string['bulkimportresult'] = 'Imported {$a->imported} of {$a->total} tours.';
+$string['bulkimporttoolarge'] = 'Nothing was imported: the zip holds {$a->entries} files and folders ({$a->size} unpacked). The limit is {$a->maxentries} files and folders and {$a->maxsize} unpacked. Split it into smaller zips.';
 $string['confirmbulkdeletequestion'] = 'Delete {$a} selected tour(s)? This cannot be undone.';
 $string['confirmbulkdeletetitle'] = 'Delete selected tours';
 $string['deleteselected'] = 'Delete selected';

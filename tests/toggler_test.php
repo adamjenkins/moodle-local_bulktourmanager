@@ -82,6 +82,17 @@ final class toggler_test extends advanced_testcase {
         $this->assertEquals(0, $DB->get_field('tool_usertours_tours', 'enabled', ['id' => $tour2->get_id()]));
     }
 
+    public function test_does_not_count_tours_already_in_the_requested_state(): void {
+        $this->resetAfterTest();
+
+        $enabled = $this->create_tour(true);
+        $disabled = $this->create_tour(false);
+
+        $this->assertEquals(0, toggler::set_enabled_for_ids([$enabled->get_id()], true));
+        $this->assertEquals(0, toggler::set_enabled_for_ids([$disabled->get_id()], false));
+        $this->assertEquals(1, toggler::set_enabled_for_ids([$enabled->get_id(), $disabled->get_id()], true));
+    }
+
     public function test_skips_missing_ids_without_aborting(): void {
         $this->resetAfterTest();
 

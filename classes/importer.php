@@ -28,6 +28,38 @@ namespace local_bulktourmanager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class importer {
+    /** @var int Most entries (files and folders) an uploaded zip may hold. */
+    public const MAX_ENTRIES = 500;
+
+    /** @var int Largest total unpacked size of an uploaded zip, in bytes (20 MB). */
+    public const MAX_UNPACKED_BYTES = 20 * 1024 * 1024;
+
+    /**
+     * Check, before anything is unpacked, that a zip is within the import limits.
+     *
+     * @param string $zippath
+     * @return string|null Null if it may be unpacked, otherwise the message to show.
+     */
+    public static function check_zip_limits(string $zippath): ?string {
+        $entries = get_file_packer('application/zip')->list_files($zippath);
+        if (!$entries) {
+            // Empty or not a zip: nothing will be unpacked.
+            return null;
+        }
+
+        $size = array_sum(array_column($entries, 'size'));
+        if (count($entries) <= self::MAX_ENTRIES && $size <= self::MAX_UNPACKED_BYTES) {
+            return null;
+        }
+
+        return get_string('bulkimporttoolarge', 'local_bulktourmanager', (object) [
+            'entries' => count($entries),
+            'size' => display_size($size),
+            'maxentries' => self::MAX_ENTRIES,
+            'maxsize' => display_size(self::MAX_UNPACKED_BYTES),
+        ]);
+    }
+
     /**
      * Import every *.json file found (recursively) under the given directory.
      *

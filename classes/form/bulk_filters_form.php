@@ -103,6 +103,7 @@ class bulk_filters_form extends \core_form\dynamic_form {
         $ids = array_filter(array_map('intval', explode(',', $data->ids)));
 
         $changedfilters = [];
+        $updatedids = [];
 
         foreach (helper::get_all_filters() as $filterclass) {
             $filtername = $filterclass::get_filter_name();
@@ -120,13 +121,14 @@ class bulk_filters_form extends \core_form\dynamic_form {
                 }
                 $filterclass::save_filter_values_from_form($tour, $data);
                 $tour->persist();
+                $updatedids[$id] = true;
             }
 
             $changedfilters[] = $filtername;
         }
 
         return [
-            'updated' => count($ids),
+            'updated' => count($updatedids),
             'changedfilters' => $changedfilters,
         ];
     }

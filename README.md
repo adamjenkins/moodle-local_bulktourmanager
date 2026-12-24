@@ -9,6 +9,7 @@ page (`/admin/tool/usertours/configure.php`) — no separate admin page.
 - **Bulk import (zip)** — upload a zip file containing any number of tour
   export JSON files (the same format produced by User tours' own single-tour
   "Export" action); every JSON file found is imported as a new tour.
+  A zip may hold at most 500 files and folders, and 20 MB once unpacked.
 - **Checkboxes** on each row of the existing tour list, plus a **select all**.
 - **Export selected** — download a single zip containing the export JSON for
   every checked tour.
